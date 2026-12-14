@@ -1,0 +1,79 @@
+name: "🐛 Bug Report"
+description: Report a problem with the client, API, database, or setup
+title: "fix(<scope>): <short description>"
+labels: ["bug", "needs-triage"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 🐛 Bug Report
+        Include enough detail to reproduce the issue. Never include credentials or secret environment values.
+
+  - type: input
+    id: scope
+    attributes:
+      label: Scope / Area
+      description: Which part of the application or setup is affected?
+      placeholder: "e.g. client, server, database, deployment, tests, documentation"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      description: How significantly does this issue affect use of the template?
+      options:
+        - "Critical — app crashes or data is lost"
+        - "High — a major feature or setup path is blocked"
+        - "Medium — a feature partially works"
+        - "Low — minor visual or usability issue"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Expected and actual behavior
+      placeholder: |
+        Expected: ...
+        Actual: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+
+  - type: input
+    id: runtime
+    attributes:
+      label: Node.js and npm versions
+      description: Run `node --version` and `npm --version`.
+      placeholder: "node v22.x; npm 11.x"
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      render: shell
+      description: Remove secrets, tokens, and private URLs before sharing logs.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Pre-submission Checklist
+      options:
+        - label: I searched existing issues and this bug has not already been reported.
+          required: true

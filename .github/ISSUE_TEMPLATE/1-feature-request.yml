@@ -1,0 +1,54 @@
+name: "✨ Feature Request"
+description: Propose a feature for the React + Express template
+title: "feat(<scope>): <short description>"
+labels: ["enhancement", "needs-triage"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## ✨ Feature Request
+        Describe the developer or end-user need and the outcome that would improve this template.
+
+  - type: input
+    id: scope
+    attributes:
+      label: Scope / Area
+      description: Which part of the template does this feature belong to?
+      placeholder: "e.g. client, server, database, deployment, tests, documentation"
+    validations:
+      required: true
+
+  - type: textarea
+    id: user-story
+    attributes:
+      label: User Story / Problem
+      description: Explain what is missing and who benefits from the change.
+      placeholder: "As a [developer/user], I want [goal] so that [reason]."
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      placeholder: |
+        - [ ] ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional Context
+      description: Include relevant docs, mockups, related issues, or implementation notes.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Pre-submission Checklist
+      options:
+        - label: I searched existing issues and this feature has not already been requested.
+          required: true
