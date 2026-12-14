@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+client/.env
+server/.env
+server/.env.local
+server/.env.remote
+package-lock.json
+client/package-lock.json
+server/package-lock.json
+server/src/generated/

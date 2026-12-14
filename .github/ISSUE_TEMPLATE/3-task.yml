@@ -1,0 +1,59 @@
+name: "📋 Task / Chore"
+description: Track refactoring, tests, documentation, or tooling work
+title: "<type>(<scope>): <short description>"
+labels: ["task"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 📋 Task / Chore
+        Use this for refactors, configuration changes, dependency updates, testing, CI, or documentation work that is not a feature request or bug fix.
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: Task Type
+      options:
+        - "refactor — code restructuring"
+        - "chore — dependencies, configuration, or tooling"
+        - "docs — documentation"
+        - "test — adding or updating tests"
+        - "ci — CI/CD pipeline changes"
+        - "style — formatting or whitespace"
+        - "perf — performance improvement"
+    validations:
+      required: true
+
+  - type: input
+    id: scope
+    attributes:
+      label: Scope / Area
+      placeholder: client, server, database, deployment, CI, documentation
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What needs to be done and why?
+    validations:
+      required: true
+
+  - type: textarea
+    id: definition-of-done
+    attributes:
+      label: Definition of Done
+      placeholder: |
+        - [ ] ...
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Pre-submission Checklist
+      options:
+        - label: I confirmed no existing issue already covers this work.
+          required: true

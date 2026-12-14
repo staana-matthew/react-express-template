@@ -1,0 +1,40 @@
+{
+  "name": "react-express-template",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm run build --prefix client && npm run build --prefix server",
+    "test": "npm run build && npm run test:smoke && npm run test:regression",
+    "test:unit": "npm run test:unit --prefix client && npm run test:unit --prefix server",
+    "test:integration": "npm run test:integration --prefix client && npm run test:integration --prefix server",
+    "test:regression": "npm run db:generate --prefix server && npm run test:unit && npm run test:integration && npm run test:e2e",
+    "test:smoke": "tsx --test tests/smoke/build.smoke.test.ts",
+    "test:e2e": "dotenv -e server/.env -- tsx --test tests/e2e/app.e2e.test.ts",
+    "test:report": "npm run test:coverage --prefix client && npm run test:coverage --prefix server",
+    "typecheck": "npm run typecheck --prefix server && npm run typecheck --prefix client && tsc --noEmit -p tsconfig.json",
+    "lint": "oxlint client server tests scripts",
+    "lint:fix": "oxlint --fix client server tests scripts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "env:examples": "tsx scripts/create-env-files.ts",
+    "install:all": "npm install && npm install --prefix client && npm install --prefix server",
+    "neon:install": "npm install --global neon@latest",
+    "neon:version": "neon --version",
+    "neon:login": "neon login",
+    "neon:init": "neon init --no-agent-setup --services postgres,object-storage",
+    "neon:link": "neon link",
+    "neon:status": "neon status",
+    "neon:plan": "neon config plan",
+    "neon:deploy": "neon deploy",
+    "neon:env:pull": "neon env pull --file .env.local"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "dotenv-cli": "^10.0.0",
+    "oxlint": "^1.96.0",
+    "prettier": "^3.10.1",
+    "tsx": "^4.20.6",
+    "typescript": "^7.0.2"
+  }
+}
