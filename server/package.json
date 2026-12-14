@@ -1,0 +1,54 @@
+{
+  "name": "react-express-template-server",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "dotenv -e .env -- tsx watch src/index.ts",
+    "start": "node --env-file=.env dist/index.js",
+    "build": "prisma generate && tsc -p tsconfig.json",
+    "typecheck": "prisma generate && tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "tsx --test src/features/storage/storage.service.unit.test.ts",
+    "test:unit:watch": "node --import=tsx --test --watch src/features/storage/storage.service.unit.test.ts",
+    "test:integration": "dotenv -e .env -- node --import=tsx --test tests/integration/features/api/api.integration.test.ts tests/integration/features/items/items.integration.test.ts",
+    "test:integration:watch": "dotenv -e .env -- node --import=tsx --test --watch tests/integration/features/api/api.integration.test.ts tests/integration/features/items/items.integration.test.ts",
+    "test:watch": "dotenv -e .env -- node --import=tsx --test --watch src/features/storage/storage.service.unit.test.ts tests/integration/features/api/api.integration.test.ts tests/integration/features/items/items.integration.test.ts",
+    "test:coverage": "dotenv -e .env -- node --experimental-test-coverage --import=tsx --test src/features/storage/storage.service.unit.test.ts tests/integration/features/api/api.integration.test.ts tests/integration/features/items/items.integration.test.ts",
+    "db:generate": "prisma generate",
+    "db:migrate:local": "dotenv -e .env -- prisma migrate deploy",
+    "db:migrate:remote": "dotenv -e .env.remote -- prisma migrate deploy",
+    "db:seed:local": "dotenv -e .env -- prisma db seed",
+    "db:seed:remote": "dotenv -e .env.remote -- prisma db seed",
+    "db:reset:local": "dotenv -e .env -- prisma migrate reset --force",
+    "db:reset:remote": "dotenv -e .env.remote -- tsx scripts/reset-remote.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "latest",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "cors": "latest",
+    "dotenv": "^17.2.3",
+    "express": "latest",
+    "helmet": "latest",
+    "pg": "latest"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.10.0",
+    "@types/pg": "^8.15.6",
+    "dotenv-cli": "^10.0.0",
+    "prisma": "^7.10.1",
+    "tsx": "^4.20.6",
+    "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.1"
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
