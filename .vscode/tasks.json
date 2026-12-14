@@ -1,0 +1,621 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "💻 Client: Dev Server",
+      "type": "npm",
+      "script": "dev",
+      "path": "client",
+      "isBackground": true,
+      "problemMatcher": {
+        "base": "$tsc-watch",
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*",
+          "endsPattern": "http://localhost:5173"
+        }
+      },
+      "presentation": {
+        "group": "development",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🖥️ Server: Dev Server",
+      "type": "npm",
+      "script": "dev",
+      "path": "server",
+      "isBackground": true,
+      "problemMatcher": {
+        "base": "$tsc-watch",
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*",
+          "endsPattern": "API listening on port"
+        }
+      },
+      "presentation": {
+        "group": "development",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🚀 Development: Start Client And Server",
+      "dependsOn": ["💻 Client: Dev Server", "🖥️ Server: Dev Server"],
+      "dependsOrder": "parallel",
+      "presentation": {
+        "reveal": "silent"
+      }
+    },
+    {
+      "label": "📦 Dependencies: Install All",
+      "type": "npm",
+      "script": "install:all",
+      "path": ".",
+      "presentation": {
+        "group": "setup",
+        "panel": "shared",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🛠️ Setup: Create Environment Files",
+      "type": "npm",
+      "script": "env:examples",
+      "path": ".",
+      "presentation": {
+        "group": "setup",
+        "panel": "shared",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🪐 Neon CLI: Install",
+      "type": "npm",
+      "script": "neon:install",
+      "path": ".",
+      "detail": "Installs the Neon CLI globally. If this fails, use npx neon@latest for Neon commands.",
+      "presentation": {
+        "group": "neon",
+        "panel": "shared",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🪐 Neon CLI: Version",
+      "type": "npm",
+      "script": "neon:version",
+      "path": ".",
+      "presentation": {
+        "group": "neon",
+        "panel": "shared",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🔐 Neon: Sign In",
+      "type": "npm",
+      "script": "neon:login",
+      "path": ".",
+      "detail": "Opens Neon authentication in a browser. Complete sign-in before continuing.",
+      "presentation": {
+        "group": "neon",
+        "panel": "shared",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🪐 Neon: Initialize Project",
+      "type": "npm",
+      "script": "neon:init",
+      "path": ".",
+      "detail": "Interactively selects the Neon organization and project, then declares PostgreSQL and Object Storage without installing agent tooling.",
+      "presentation": {
+        "group": "neon",
+        "panel": "shared",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🪐 Neon: Link Project",
+      "type": "npm",
+      "script": "neon:link",
+      "path": ".",
+      "detail": "Interactively links this folder to a Neon project and pulls its environment values.",
+      "presentation": {
+        "group": "neon",
+        "panel": "shared",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🔎 Neon: Config Status",
+      "type": "npm",
+      "script": "neon:status",
+      "path": ".",
+      "presentation": {
+        "group": "neon",
+        "panel": "shared",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🧾 Neon: Config Plan",
+      "type": "npm",
+      "script": "neon:plan",
+      "path": ".",
+      "detail": "Shows the changes Neon would apply; review this before deploying to a production branch.",
+      "presentation": {
+        "group": "neon",
+        "panel": "shared",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🚀 Neon: Deploy Services",
+      "type": "npm",
+      "script": "neon:deploy",
+      "path": ".",
+      "detail": "Applies the linked project's neon.ts configuration and pulls Neon values into the default root env file (.env.local unless .env exists).",
+      "presentation": {
+        "group": "neon",
+        "panel": "shared",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "⬇️ Neon: Pull Environment",
+      "type": "npm",
+      "script": "neon:env:pull",
+      "path": ".",
+      "detail": "Updates Neon-managed variables in the repository-root .env.local without replacing other lines.",
+      "presentation": {
+        "group": "neon",
+        "panel": "shared",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🧪 Client: Unit Tests (Run Once)",
+      "type": "npm",
+      "script": "test:unit",
+      "path": "client",
+      "presentation": {
+        "group": "testing",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🧪 Client: Unit Tests (Watch)",
+      "type": "npm",
+      "script": "test:unit:watch",
+      "path": "client",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "group": "testing",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🧪 Client: Integration Tests (Run Once)",
+      "type": "npm",
+      "script": "test:integration",
+      "path": "client",
+      "presentation": {
+        "group": "testing",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🧪 Client: Integration Tests (Watch)",
+      "type": "npm",
+      "script": "test:integration:watch",
+      "path": "client",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "group": "testing",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🧪 Client: All Tests (Run Once)",
+      "type": "npm",
+      "script": "test",
+      "path": "client",
+      "presentation": {
+        "group": "testing",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🧪 Client: All Tests (Watch)",
+      "type": "npm",
+      "script": "test:watch",
+      "path": "client",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "group": "testing",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🧪 Server: Unit Tests (Run Once)",
+      "type": "npm",
+      "script": "test:unit",
+      "path": "server",
+      "presentation": {
+        "group": "testing",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🧪 Server: Unit Tests (Watch)",
+      "type": "npm",
+      "script": "test:unit:watch",
+      "path": "server",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "group": "testing",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🧪 Server: Integration Tests (Run Once)",
+      "type": "npm",
+      "script": "test:integration",
+      "path": "server",
+      "presentation": {
+        "group": "testing",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🧪 Server: Integration Tests (Watch)",
+      "type": "npm",
+      "script": "test:integration:watch",
+      "path": "server",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "group": "testing",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🧪 Server: All Tests (Run Once)",
+      "type": "npm",
+      "script": "test",
+      "path": "server",
+      "presentation": {
+        "group": "testing",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🧪 Server: All Tests (Watch)",
+      "type": "npm",
+      "script": "test:watch",
+      "path": "server",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "group": "testing",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🧪 End-To-End: Tests (Run Once)",
+      "type": "npm",
+      "script": "test:e2e",
+      "path": ".",
+      "presentation": {
+        "group": "testing",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "📊 Client: Coverage Report",
+      "type": "npm",
+      "script": "test:coverage",
+      "path": "client",
+      "presentation": {
+        "group": "testing",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "📊 Server: Coverage Report",
+      "type": "npm",
+      "script": "test:coverage",
+      "path": "server",
+      "presentation": {
+        "group": "testing",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🧪 Regression: Tests (Run Once)",
+      "type": "npm",
+      "script": "test:regression",
+      "path": ".",
+      "presentation": {
+        "group": "testing",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "💨 Smoke: Tests (Run Once)",
+      "type": "npm",
+      "script": "test:smoke",
+      "path": ".",
+      "presentation": {
+        "group": "testing",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "📊 Test Reports: Generate Coverage",
+      "type": "npm",
+      "script": "test:report",
+      "path": ".",
+      "presentation": {
+        "group": "testing",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🔍 Lint: Check All",
+      "type": "npm",
+      "script": "lint",
+      "path": ".",
+      "presentation": {
+        "group": "quality",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🔧 Lint: Fix All",
+      "type": "npm",
+      "script": "lint:fix",
+      "path": ".",
+      "presentation": {
+        "group": "quality",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🎨 Format: Check",
+      "type": "npm",
+      "script": "format:check",
+      "path": ".",
+      "presentation": {
+        "group": "quality",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🎨 Format: Fix",
+      "type": "npm",
+      "script": "format",
+      "path": ".",
+      "presentation": {
+        "group": "quality",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🔎 Client: Typecheck",
+      "type": "npm",
+      "script": "typecheck",
+      "path": "client",
+      "presentation": {
+        "group": "quality",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🔎 Server: Typecheck",
+      "type": "npm",
+      "script": "typecheck",
+      "path": "server",
+      "presentation": {
+        "group": "quality",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🔎 Typecheck: All",
+      "type": "npm",
+      "script": "typecheck",
+      "path": ".",
+      "presentation": {
+        "group": "quality",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🏗️ Client: Build",
+      "type": "npm",
+      "script": "build",
+      "path": "client",
+      "presentation": {
+        "group": "build",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🏗️ Server: Build",
+      "type": "npm",
+      "script": "build",
+      "path": "server",
+      "presentation": {
+        "group": "build",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🏗️ Build: All",
+      "type": "npm",
+      "script": "build",
+      "path": ".",
+      "presentation": {
+        "group": "build",
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🗃️ Database: Start Local",
+      "type": "shell",
+      "command": "docker",
+      "args": ["compose", "up", "-d"],
+      "presentation": {
+        "group": "database",
+        "panel": "shared",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🧬 Database: Generate Prisma Client",
+      "type": "npm",
+      "script": "db:generate",
+      "path": "server",
+      "presentation": {
+        "group": "database",
+        "panel": "shared",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🗃️ Database: Migrate Local",
+      "type": "npm",
+      "script": "db:migrate:local",
+      "path": "server",
+      "presentation": {
+        "group": "database",
+        "panel": "shared",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🌱 Database: Seed Local",
+      "type": "npm",
+      "script": "db:seed:local",
+      "path": "server",
+      "presentation": {
+        "group": "database",
+        "panel": "shared",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🗃️ Database: Migrate Remote",
+      "type": "npm",
+      "script": "db:migrate:remote",
+      "path": "server",
+      "presentation": {
+        "group": "database",
+        "panel": "shared",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "🌱 Database: Seed Remote",
+      "type": "npm",
+      "script": "db:seed:remote",
+      "path": "server",
+      "presentation": {
+        "group": "database",
+        "panel": "shared",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "⚠️ Database: Reset Local",
+      "type": "npm",
+      "script": "db:reset:local",
+      "path": "server",
+      "presentation": {
+        "group": "database",
+        "panel": "shared",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "⚠️ Database: Reset Remote (Dangerous)",
+      "type": "npm",
+      "script": "db:reset:remote",
+      "path": "server",
+      "detail": "Requires CONFIRM_REMOTE_RESET=true and destructively drops all project-managed remote migration data.",
+      "presentation": {
+        "group": "database",
+        "panel": "shared",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "⏹️ Database: Stop Local",
+      "type": "shell",
+      "command": "docker",
+      "args": ["compose", "stop", "postgres"],
+      "presentation": {
+        "group": "database",
+        "panel": "shared",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "✅ CI: Verify All",
+      "dependsOn": [
+        "🛠️ Setup: Create Environment Files",
+        "🗃️ Database: Start Local",
+        "🧬 Database: Generate Prisma Client",
+        "🗃️ Database: Migrate Local",
+        "🌱 Database: Seed Local",
+        "🎨 Format: Check",
+        "🔍 Lint: Check All",
+        "🔎 Typecheck: All",
+        "🏗️ Build: All",
+        "💨 Smoke: Tests (Run Once)",
+        "🧪 Regression: Tests (Run Once)"
+      ],
+      "dependsOrder": "sequence",
+      "presentation": {
+        "reveal": "silent"
+      }
+    }
+  ]
+}

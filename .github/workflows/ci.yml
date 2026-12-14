@@ -1,0 +1,234 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, dev]
+  push:
+    branches: [main, dev]
+
+permissions:
+  contents: read
+
+jobs:
+  test-client:
+    name: Client Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - name: Install client dependencies
+        run: npm ci --prefix client
+      - name: Run client unit and integration tests
+        run: npm test --prefix client
+
+  test-server:
+    name: Server Tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: react_express_template
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d react_express_template"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/react_express_template
+      DIRECT_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/react_express_template
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            server/package-lock.json
+      - name: Install root tools
+        run: npm ci
+      - name: Install server dependencies
+        run: npm ci --prefix server
+      - name: Create local environment files
+        run: npm run env:examples
+      - name: Generate Prisma Client
+        run: npm run db:generate --prefix server
+      - name: Apply database migrations
+        run: npm run db:migrate:local --prefix server
+      - name: Seed database
+        run: npm run db:seed:local --prefix server
+      - name: Run server unit and integration tests
+        run: npm test --prefix server
+
+  test-e2e:
+    name: End-to-End Tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: react_express_template
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d react_express_template"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/react_express_template
+      DIRECT_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/react_express_template
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            server/package-lock.json
+      - name: Install root tools
+        run: npm ci
+      - name: Install server dependencies
+        run: npm ci --prefix server
+      - name: Create local environment files
+        run: npm run env:examples
+      - name: Generate Prisma Client
+        run: npm run db:generate --prefix server
+      - name: Apply database migrations
+        run: npm run db:migrate:local --prefix server
+      - name: Seed database
+        run: npm run db:seed:local --prefix server
+      - name: Run cross-app end-to-end tests
+        run: npm run test:e2e
+
+  lint-client:
+    name: Client Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install root tools
+        run: npm ci
+      - name: Lint client
+        run: npx oxlint client
+
+  lint-server:
+    name: Server Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install root tools
+        run: npm ci
+      - name: Lint server
+        run: npx oxlint server
+
+  format-check:
+    name: Format Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install root tools
+        run: npm ci
+      - name: Check formatting
+        run: npm run format:check
+
+  typecheck:
+    name: Typecheck
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/react_express_template
+      DIRECT_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/react_express_template
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            client/package-lock.json
+            server/package-lock.json
+      - name: Install root dependencies
+        run: npm ci
+      - name: Install client dependencies
+        run: npm ci --prefix client
+      - name: Install server dependencies
+        run: npm ci --prefix server
+      - name: Typecheck client, server, and root tests
+        run: npm run typecheck
+
+  build-client:
+    name: Client Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - name: Install client dependencies
+        run: npm ci --prefix client
+      - name: Build client
+        run: npm run build --prefix client
+
+  build-server:
+    name: Server Build
+    runs-on: ubuntu-latest
+    env:
+      DIRECT_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/react_express_template
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - name: Install server dependencies
+        run: npm ci --prefix server
+      - name: Build server
+        run: npm run build --prefix server
